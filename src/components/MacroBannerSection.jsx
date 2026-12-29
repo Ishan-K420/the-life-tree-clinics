@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { CheckCircle2, Phone, Play, X } from 'lucide-react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { CheckCircle2, Phone, X } from 'lucide-react'
+import botanicalLeft from '../assets/botanical-left.jpg'
+import botanicalRight from '../assets/botanical-right.jpg'
 import { CLINIC_CONTACT, DOCTORS } from '../data/clinicData'
 
 const FALLING_LEAVES = [
@@ -19,85 +21,15 @@ const FALLING_LEAVES = [
   { left: '81%', size: [14, 8], color: '#a3c1af', duration: '13.4s', delay: '3.1s' },
   { left: '87%', size: [13, 7], color: '#c2a473', duration: '16.1s', delay: '9.1s' },
   { left: '92%', size: [15, 8], color: '#8fa88a', duration: '12.8s', delay: '2.7s' },
-  { left: '96%', size: [12, 6], color: '#a3c1af', duration: '14.9s', delay: '6.8s' },
-  { left: '8%', size: [13, 7], color: '#8fa88a', duration: '13.2s', delay: '10.2s' },
-  { left: '72%', size: [14, 8], color: '#8fa88a', duration: '12.4s', delay: '10.9s' }
+  { left: '96%', size: [12, 6], color: '#a3c1af', duration: '14.9s', delay: '6.8s' }
 ]
 
-const FLOATING_LEAVES = [
-  { x: 118, y: 268, r: -34, s: 1.08, fill: '#A3C1AF', delay: 0.06, sway: true },
-  { x: 176, y: 184, r: -48, s: 0.92, fill: '#8BA897', delay: 0.14, sway: false },
-  { x: 242, y: 126, r: -24, s: 0.86, fill: '#DFB64E', delay: 0.22, sway: true },
-  { x: 192, y: 404, r: 22, s: 1.02, fill: '#A3C1AF', delay: 0.12, sway: false },
-  { x: 288, y: 342, r: -14, s: 0.84, fill: '#8BA897', delay: 0.26, sway: true },
-  { x: 266, y: 248, r: 18, s: 0.78, fill: '#DFB64E', delay: 0.2, sway: true },
-  { x: 1322, y: 268, r: 34, s: 1.08, fill: '#A3C1AF', delay: 0.06, sway: true },
-  { x: 1264, y: 184, r: 48, s: 0.92, fill: '#8BA897', delay: 0.14, sway: false },
-  { x: 1198, y: 126, r: 24, s: 0.86, fill: '#DFB64E', delay: 0.22, sway: true },
-  { x: 1248, y: 404, r: -22, s: 1.02, fill: '#A3C1AF', delay: 0.12, sway: false },
-  { x: 1152, y: 342, r: 14, s: 0.84, fill: '#8BA897', delay: 0.26, sway: true },
-  { x: 1174, y: 248, r: -18, s: 0.78, fill: '#DFB64E', delay: 0.2, sway: true },
-  { x: 540, y: 84, r: 58, s: 0.72, fill: '#A3C1AF', delay: 0.24, sway: true },
-  { x: 900, y: 84, r: -58, s: 0.72, fill: '#DFB64E', delay: 0.24, sway: false }
-]
-
-function LeafBloom({ leaf, progress }) {
-  const start = leaf.delay
-  const end = Math.min(start + 0.42, 0.95)
-  const scale = useTransform(progress, [start, end], [0.3, leaf.s])
-  const opacity = useTransform(progress, [start, end], [0, 0.82])
-  const tilt = leaf.r >= 0 ? leaf.r + 14 : leaf.r - 14
-  const rotate = useTransform(progress, [start, end], [tilt, leaf.r])
-
-  return (
-    <motion.g
-      style={{
-        translateX: leaf.x,
-        translateY: leaf.y,
-        scale,
-        opacity,
-        rotate,
-        transformOrigin: '0px 0px'
-      }}
-    >
-      <g className={leaf.sway ? 'animate-breeze-sway' : 'animate-breeze-sway-alt'}>
-        <path
-          d="M0 0 C -11 -16, -9 -36, 0 -46 C 9 -36, 11 -16, 0 0 Z"
-          fill={leaf.fill}
-          fillOpacity="0.48"
-          stroke={leaf.fill === '#DFB64E' ? '#C99A2E' : '#0D4F2B'}
-          strokeOpacity="0.28"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M0 -3 L0 -38"
-          stroke={leaf.fill === '#DFB64E' ? '#C99A2E' : '#0D4F2B'}
-          strokeOpacity="0.32"
-          strokeWidth="0.8"
-          strokeLinecap="round"
-        />
-      </g>
-    </motion.g>
-  )
-}
+const EASE = [0.22, 1, 0.36, 1]
 
 export function MacroBannerSection() {
   const sectionRef = useRef(null)
+  const inView = useInView(sectionRef, { once: true, amount: 0.22 })
   const [storyOpen, setStoryOpen] = useState(false)
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 88%', 'end 60%']
-  })
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    restDelta: 0.001
-  })
-
-  const headingY = useTransform(smoothProgress, [0, 0.6], [22, 0])
-  const headingOpacity = useTransform(smoothProgress, [0.05, 0.45], [0.25, 1])
 
   useEffect(() => {
     if (!storyOpen) return
@@ -111,9 +43,35 @@ export function MacroBannerSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[70vh] py-24 md:py-32 bg-gradient-to-b from-[#F8FAF9] via-[#FCFDFC] to-[#FFFFFF] overflow-hidden flex items-center justify-center"
+      className="relative min-h-[72vh] md:min-h-[80vh] py-24 md:py-32 bg-gradient-to-b from-[#F8FAF9] via-[#FCFDFC] to-[#FFFFFF] overflow-hidden flex items-center justify-center"
     >
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(163,193,175,0.16)_0%,rgba(223,182,78,0.08)_46%,transparent_72%)]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(163,193,175,0.14)_0%,rgba(223,182,78,0.07)_46%,transparent_72%)]" />
+
+      <div
+        className={`pointer-events-none absolute left-0 top-0 bottom-0 w-[62vw] max-w-[780px] z-[1] flex items-center ${
+          inView ? 'botanical-left-active' : 'botanical-left-idle'
+        }`}
+        aria-hidden="true"
+      >
+        <img
+          src={botanicalLeft}
+          alt=""
+          className="w-full h-full object-cover object-left mix-blend-multiply brightness-[1.03] contrast-[1.03] select-none"
+        />
+      </div>
+
+      <div
+        className={`pointer-events-none absolute right-0 top-0 bottom-0 w-[62vw] max-w-[780px] z-[1] flex items-center justify-end ${
+          inView ? 'botanical-right-active' : 'botanical-right-idle'
+        }`}
+        aria-hidden="true"
+      >
+        <img
+          src={botanicalRight}
+          alt=""
+          className="w-full h-full object-cover object-right mix-blend-multiply brightness-[1.03] contrast-[1.03] select-none"
+        />
+      </div>
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-[2]" aria-hidden="true">
         {FALLING_LEAVES.map((leaf, idx) => (
@@ -132,74 +90,52 @@ export function MacroBannerSection() {
         ))}
       </div>
 
-      <svg
-        viewBox="0 0 1440 600"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 w-full h-full z-[1]"
-        aria-hidden="true"
-      >
-        {FLOATING_LEAVES.map((leaf, idx) => (
-          <LeafBloom key={idx} leaf={leaf} progress={smoothProgress} />
-        ))}
-      </svg>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F8FAF9] to-transparent z-[3]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FFFFFF] to-transparent z-[3]" aria-hidden="true" />
 
-      <motion.div
-        style={{ y: headingY, opacity: headingOpacity }}
-        className="relative z-10 max-w-[920px] mx-auto px-6 text-center flex flex-col items-center"
-      >
-        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C99A2E] mb-6">
-          Rooted In Trust & Excellence
-        </span>
-
-        <h2 className="relative inline-block font-serif-editorial text-[clamp(3.3rem,8.4vw,7.4rem)] font-semibold tracking-[0.04em] leading-[0.95] text-[#0D4F2B] uppercase">
+      <div className="relative z-10 max-w-[920px] mx-auto px-6 text-center flex flex-col items-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.9, ease: EASE }}
+          className="font-serif-editorial text-[clamp(3.1rem,7.8vw,6.8rem)] font-semibold tracking-[0.03em] leading-[1] text-[#0D4F2B] uppercase"
+        >
           The Life Tree
-          <svg
-            viewBox="0 0 36 36"
-            fill="none"
-            className="animate-breeze-sway hidden sm:block absolute -top-4 -right-9 md:-top-5 md:-right-11 w-7 h-7 md:w-9 md:h-9"
-            aria-hidden="true"
-          >
-            <path
-              d="M6 30 C 8 16, 18 7, 30 5 C 28 17, 19 27, 6 30 Z"
-              fill="#DFB64E"
-              fillOpacity="0.45"
-              stroke="#C99A2E"
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-            <path d="M7 29 C 14 21, 21 14, 28 7" stroke="#C99A2E" strokeWidth="1.2" strokeLinecap="round" />
-          </svg>
-        </h2>
+        </motion.h2>
 
-        <div className="mt-6 flex items-center justify-center gap-4 w-full max-w-[660px]">
-          <span className="hidden sm:block h-px flex-1 max-w-[90px] bg-gradient-to-r from-transparent to-[#C99A2E]/75" />
-          <p className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.24em] text-[#475569]">
-            Complete Healthcare Services Under One Roof
-          </p>
-          <span className="hidden sm:block h-px flex-1 max-w-[90px] bg-gradient-to-l from-transparent to-[#C99A2E]/75" />
-        </div>
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.85, delay: 0.22, ease: EASE }}
+          className="mt-5 text-[12px] sm:text-[14px] md:text-[15.5px] font-medium uppercase tracking-[0.16em] text-[#27332f]"
+        >
+          Complete Healthcare Services Under One Roof
+        </motion.p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.85, delay: 0.65, ease: EASE }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-4"
+        >
           <a
             href="#specialties"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/84 backdrop-blur-md border border-[#0D4F2B]/14 text-[#0D4F2B] text-[13px] font-semibold tracking-[0.02em] shadow-[0_10px_28px_-12px_rgba(13,79,43,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:border-[#C99A2E]/50 hover:shadow-[0_16px_34px_-12px_rgba(13,79,43,0.24)] transition-all duration-300"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-[14px] bg-white/78 backdrop-blur-md border border-white text-[#27332f] text-[14px] font-medium shadow-[0_6px_22px_rgba(44,84,70,0.12)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(44,84,70,0.18)] transition-all duration-300"
           >
+            <span className="text-[#0D4F2B] text-[17px] leading-none" aria-hidden="true">◎</span>
             <span>Explore Our Mission</span>
           </a>
 
           <button
             type="button"
             onClick={() => setStoryOpen(true)}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white/84 backdrop-blur-md border border-[#0D4F2B]/14 text-[#0D4F2B] text-[13px] font-semibold tracking-[0.02em] shadow-[0_10px_28px_-12px_rgba(13,79,43,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-0.5 hover:border-[#C99A2E]/50 hover:shadow-[0_16px_34px_-12px_rgba(13,79,43,0.24)] transition-all duration-300 cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-[14px] bg-white/78 backdrop-blur-md border border-white text-[#27332f] text-[14px] font-medium shadow-[0_6px_22px_rgba(44,84,70,0.12)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(44,84,70,0.18)] transition-all duration-300 cursor-pointer"
           >
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#0D4F2B]/10 text-[#0D4F2B]">
-              <Play className="w-2.5 h-2.5 fill-current ml-0.5" strokeWidth={1.8} />
-            </span>
+            <span className="text-[#0D4F2B] text-[17px] leading-none" aria-hidden="true">◎</span>
             <span>Watch Our Story</span>
           </button>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       <AnimatePresence>
         {storyOpen && (

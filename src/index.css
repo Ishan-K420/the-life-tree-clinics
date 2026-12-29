@@ -146,6 +146,75 @@
   animation: breeze-sway 9s ease-in-out infinite reverse;
 }
 
+@keyframes lt-grow-left {
+  0% {
+    clip-path: circle(0% at 0% 75%);
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: circle(150% at 0% 75%);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lt-grow-right {
+  0% {
+    clip-path: circle(0% at 100% 75%);
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: circle(150% at 100% 75%);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lt-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+
+.botanical-left-idle {
+  clip-path: circle(0% at 0% 75%);
+  transform: scale(0.85);
+  opacity: 0;
+  transform-origin: 0% 75%;
+}
+
+.botanical-right-idle {
+  clip-path: circle(0% at 100% 75%);
+  transform: scale(0.85);
+  opacity: 0;
+  transform-origin: 100% 75%;
+}
+
+.botanical-left-active {
+  transform-origin: 0% 75%;
+  animation:
+    lt-grow-left 2.8s cubic-bezier(0.3, 0.6, 0.3, 1) 0.15s both,
+    lt-sway 7s ease-in-out 3s infinite;
+}
+
+.botanical-right-active {
+  transform-origin: 100% 75%;
+  animation:
+    lt-grow-right 2.8s cubic-bezier(0.3, 0.6, 0.3, 1) 0.15s both,
+    lt-sway 7s ease-in-out 3s infinite reverse;
+}
+
 @keyframes leaf-fall {
   0% {
     transform: translate3d(0, -30px, 0) rotate(0deg);
