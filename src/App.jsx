@@ -12,7 +12,6 @@ import { ConsultationHoursSection } from './components/ConsultationHoursSection'
 import { DoctorsSection } from './components/DoctorsSection'
 import { MacroBannerSection } from './components/MacroBannerSection'
 import { ContactSection } from './components/ContactSection'
-import { Footer } from './components/Footer'
 
 export default function App() {
   return (
@@ -40,7 +39,6 @@ export default function App() {
           <MacroBannerSection />
           <ContactSection />
         </main>
-        <Footer />
       </div>
     </MotionConfig>
   )

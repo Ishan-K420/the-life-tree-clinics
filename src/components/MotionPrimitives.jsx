@@ -1,13 +1,5 @@
 import { useRef } from 'react'
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity
-} from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -22,7 +14,7 @@ export function BlurReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, filter: 'blur(10px)' }}
+      initial={{ opacity: 0, y, filter: 'blur(8px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, amount }}
       transition={{ duration, delay, ease: EASE }}
@@ -70,42 +62,11 @@ export function MarqueeTicker({
   className = ''
 }) {
   const isSage = variant === 'sage'
-  const baseVelocity = isSage ? 1.45 : -2.6
-  const baseX = useMotionValue(0)
-  const { scrollY } = useScroll()
-  const scrollVelocity = useVelocity(scrollY)
-  const smoothVelocity = useSpring(scrollVelocity, {
-    damping: 50,
-    stiffness: 380
-  })
-  const velocityFactor = useTransform(smoothVelocity, [-2400, 0, 2400], [-3.2, 0, 3.2], {
-    clamp: true
-  })
-
-  const hoveredRef = useRef(false)
-  const trackRef = useRef(null)
-
-  useAnimationFrame((_, delta) => {
-    const speedScale = hoveredRef.current ? 0.25 : 1
-    const moveBy = (baseVelocity + velocityFactor.get() * (isSage ? 1.3 : -1.8)) * (delta / 16.67) * 0.016 * speedScale
-    let next = baseX.get() + moveBy
-    if (next <= -50) next += 50
-    if (next > 0) next -= 50
-    baseX.set(next)
-  })
-
-  const x = useTransform(baseX, (v) => `${v}%`)
   const repeated = [...items, ...items, ...items, ...items]
 
   return (
     <div
-      onMouseEnter={() => {
-        hoveredRef.current = true
-      }}
-      onMouseLeave={() => {
-        hoveredRef.current = false
-      }}
-      className={`relative overflow-hidden select-none ${
+      className={`marquee-shell relative overflow-hidden select-none contain-layout ${
         isSage
           ? 'py-4 bg-transparent'
           : 'py-8 md:py-11 border-y border-[#0D4F2B]/8 bg-gradient-to-b from-[#F8FAF9] via-[#F2F6F3] to-[#EEF4F0]'
@@ -121,11 +82,7 @@ export function MarqueeTicker({
           isSage ? 'from-[#E8F0EB] to-transparent' : 'from-[#F5F8F6] to-transparent'
         }`}
       />
-      <motion.div
-        ref={trackRef}
-        style={{ x }}
-        className="flex w-max items-center will-change-transform"
-      >
+      <div className={isSage ? 'marquee-track-sage' : 'marquee-track'}>
         {repeated.map((label, idx) => (
           <div key={`${label}-${idx}`} className="flex items-center shrink-0">
             <span
@@ -141,14 +98,14 @@ export function MarqueeTicker({
               className={`inline-flex items-center justify-center rounded-full shrink-0 ${
                 isSage
                   ? 'w-10 h-10 md:w-12 md:h-12 border border-[#0D4F2B]/18 text-[#0D4F2B]/32'
-                  : 'w-9 h-9 md:w-12 md:h-12 border border-[#0D4F2B]/20 text-[#0D4F2B] bg-white/80 backdrop-blur-md shadow-[0_6px_18px_rgba(13,79,43,0.08)]'
+                  : 'w-9 h-9 md:w-12 md:h-12 border border-[#0D4F2B]/18 text-[#0D4F2B] bg-white shadow-[0_4px_12px_rgba(13,79,43,0.06)]'
               }`}
             >
               <ArrowRight className="w-4 h-4 md:w-5 md:h-5" strokeWidth={1.6} />
             </span>
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   )
 }

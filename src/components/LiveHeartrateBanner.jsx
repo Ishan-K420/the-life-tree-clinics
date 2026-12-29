@@ -22,8 +22,8 @@ export function LiveHeartrateBanner() {
   return (
     <section className="relative py-20 md:py-28 bg-[#071A12] overflow-x-clip">
       <div className="pointer-events-none absolute inset-0 dot-grid-dark opacity-22 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_86%)]" />
-      <div className="pointer-events-none absolute -top-24 left-[12%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16)_0%,transparent_70%)] blur-3xl animate-mesh-drift" />
-      <div className="pointer-events-none absolute -bottom-24 right-[8%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.12)_0%,transparent_72%)] blur-3xl animate-mesh-drift-slow" />
+      <div className="pointer-events-none absolute -top-24 left-[12%] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16)_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute -bottom-24 right-[8%] w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.12)_0%,transparent_72%)]" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10">
         <BlurReveal>

@@ -19,8 +19,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#F8FAF9]/92 backdrop-blur-2xl border-b border-[#0D4F2B]/10 shadow-[0_10px_34px_rgba(7,26,18,0.07)]'
-          : 'bg-[#F8FAF9]/75 backdrop-blur-lg border-b border-transparent'
+          ? 'bg-[#F8FAF9]/94 backdrop-blur-md border-b border-[#0D4F2B]/10 shadow-[0_10px_34px_rgba(7,26,18,0.07)]'
+          : 'bg-[#F8FAF9]/80 backdrop-blur-sm border-b border-transparent'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-[74px] flex items-center justify-between gap-4">

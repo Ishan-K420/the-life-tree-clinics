@@ -32,8 +32,8 @@ export function MissionDiagramSection() {
       id="specialties"
       className="relative py-20 md:py-28 bg-gradient-to-b from-[#EEF4F0] via-[#F2F6F3] to-[#F8FAF9] overflow-x-clip"
     >
-      <div className="pointer-events-none absolute top-16 right-[10%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.1)_0%,rgba(223,182,78,0.07)_48%,transparent_72%)] blur-3xl animate-mesh-drift" />
-      <div className="pointer-events-none absolute bottom-10 left-[4%] w-[360px] h-[360px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.08)_0%,transparent_70%)] blur-3xl animate-mesh-drift-slow" />
+      <div className="pointer-events-none absolute top-16 right-[10%] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.1)_0%,rgba(223,182,78,0.07)_46%,transparent_72%)]" />
+      <div className="pointer-events-none absolute bottom-10 left-[4%] w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.08)_0%,transparent_70%)]" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">

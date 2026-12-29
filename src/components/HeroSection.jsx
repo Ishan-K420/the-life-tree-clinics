@@ -25,8 +25,8 @@ export function HeroSection() {
       className="relative pt-[98px] md:pt-[116px] pb-10 md:pb-14 bg-[#F8FAF9] overflow-x-clip"
     >
       <div className="pointer-events-none absolute inset-0 dot-grid-light opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]" />
-      <div className="pointer-events-none absolute top-14 right-[6%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,rgba(223,182,78,0.08)_46%,transparent_72%)] blur-3xl animate-mesh-drift" />
-      <div className="pointer-events-none absolute top-44 -left-24 w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.09)_0%,rgba(16,185,129,0.06)_50%,transparent_74%)] blur-3xl animate-mesh-drift-slow" />
+      <div className="pointer-events-none absolute top-14 right-[6%] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,rgba(223,182,78,0.08)_44%,transparent_72%)]" />
+      <div className="pointer-events-none absolute top-44 -left-24 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.09)_0%,rgba(16,185,129,0.06)_48%,transparent_72%)]" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center min-h-[calc(100vh-235px)] lg:min-h-[610px]">

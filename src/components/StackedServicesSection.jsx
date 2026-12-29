@@ -23,14 +23,6 @@ function ServiceCard({ service, index, scrollYProgress, activeCard, setActiveCar
     [0, stepStart, stepEnd, 1],
     [0.95 + index * 0.015, 1, index < 2 ? 0.94 + index * 0.025 : 1, index < 2 ? 0.91 + index * 0.03 : 1]
   )
-  const filter = useTransform(
-    scrollYProgress,
-    [0, stepEnd, Math.min(stepEnd + 0.22, 1), 1],
-    index === 2
-      ? ['blur(0px)', 'blur(0px)', 'blur(0px)', 'blur(0px)']
-      : ['blur(0px)', 'blur(0px)', 'blur(1.4px)', 'blur(2px)']
-  )
-
   const isFocused = activeCard === index
 
   return (
@@ -39,7 +31,6 @@ function ServiceCard({ service, index, scrollYProgress, activeCard, setActiveCar
         y,
         rotateX,
         scale,
-        filter: isFocused ? 'blur(0px)' : filter,
         transformOrigin: 'center top',
         zIndex: isFocused ? 40 : 10 + index
       }}
@@ -116,8 +107,8 @@ export function StackedServicesSection() {
       ref={containerRef}
       className="relative py-20 md:py-28 bg-gradient-to-b from-[#E8F0EB] via-[#EBF2EE] to-[#F4F7F5] overflow-x-clip"
     >
-      <div className="pointer-events-none absolute top-24 left-[8%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.1)_0%,transparent_72%)] blur-3xl animate-mesh-drift" />
-      <div className="pointer-events-none absolute bottom-16 right-[6%] w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.1)_0%,transparent_72%)] blur-3xl animate-mesh-drift-slow" />
+      <div className="pointer-events-none absolute top-24 left-[8%] w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.1)_0%,transparent_72%)]" />
+      <div className="pointer-events-none absolute bottom-16 right-[6%] w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(223,182,78,0.1)_0%,transparent_72%)]" />
 
       <div className="pointer-events-none absolute inset-x-0 top-10 md:top-16 opacity-100">
         <MarqueeTicker
